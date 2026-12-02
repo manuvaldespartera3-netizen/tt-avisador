@@ -1,0 +1,45 @@
+name: Estudio de opciones
+
+# Estudio con el historico real de BetsAPI (ultimos 60 dias): cuanto acertarian y
+# que yield darian todas las opciones (oficial, casi, B, potencial, partidos
+# muertos, otros mercados y la liga Setka Cup). Solo LEE datos: no toca los bots.
+# Tarda unas 3-4 horas (va despacio para no quitar consultas a los bots).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  estudio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Estudiar
+        env:
+          BETSAPI_TOKEN: ${{ secrets.BETSAPI_TOKEN }}
+          FUENTE_DATOS: "betsapi"
+          DIAS: "60"
+          LIGAS_ESTUDIO: "15005,19039,15004"
+          MAX_HORA: "1000"
+          MAX_CUOTAS: "1000"
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          MY_CHAT_ID: ${{ secrets.MY_CHAT_ID }}
+        run: python tt_estudio.py
+
+      - name: Guardar resultado
+        if: always()
+        run: |
+          git config user.name "tt-avisador"
+          git config user.email "tt-avisador@users.noreply.github.com"
+          git add backtest/estudio.txt backtest/estudio_datos.json 2>/dev/null || true
+          git commit -m "Estudio de opciones" || exit 0
+          git pull --rebase || true
+          git push || true
+
