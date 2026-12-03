@@ -49,7 +49,7 @@ from tt_tipo_b import eval_b
 DIAS = int(os.getenv("DIAS", "60"))
 LIGAS_EST = [x.strip() for x in os.getenv("LIGAS_ESTUDIO", "15005,19039,15004").split(",") if x.strip()]
 MAX_HORA = int(os.getenv("MAX_HORA", "1000"))
-MAX_CUOTAS = int(os.getenv("MAX_CUOTAS", "1000"))
+MAX_CUOTAS = int(os.getenv("MAX_CUOTAS", "2500"))
 OUT = os.getenv("EST_OUT", "backtest")
 NOMBRE = {"15005": "TT Cup", "19039": "Liga Pro", "15004": "Setka Cup"}
 REGLA = {"15005": "ttcup", "19039": "ligapro", "15004": "ttcup"}
@@ -252,7 +252,8 @@ def estudiar(liga):
                 print("WARN clasificar", ex)
                 continue
             real = g.matches[j]
-            casos.append(dict(t=t0, tipo=tipo, lado=lado, mid=m.mid, a=m.a, b=m.b,
+            casos.append(dict(t=t0, mes=datetime.fromtimestamp(t0, TZ).strftime("%m/%y"),
+                              tipo=tipo, lado=lado, mid=m.mid, a=m.a, b=m.b,
                               final=real.final, puntos=real.points, mitad=1 if t0 < corte else 2,
                               n5=len(g.players) == 5))
     # cuotas: todas las de picks; de MUERTO y NORMAL, una muestra
@@ -286,14 +287,15 @@ def apuesta(c, mercado, lado):
         h, a = od["92_1"]
         gana_a = f[0] > f[1]
         return (h, gana_a) if lado == "a" else (a, not gana_a)
-    if not pts:
-        return None
     if mercado == "handicap" and "92_2" in od:
+        # el handicap de BetsAPI en tenis de mesa es en SETS (±1.5), para el local
         h, a, lin = od["92_2"]
-        dif = pts[0] - pts[1] + lin
+        dif = f[0] - f[1] + lin
         if dif == 0:
             return None
         return (h, dif > 0) if lado == "a" else (a, dif < 0)
+    if not pts:
+        return None
     if mercado == "total" and "92_3" in od:
         o, u, lin = od["92_3"]
         tot = pts[0] + pts[1]
@@ -311,6 +313,28 @@ def fila(nombre, lista):
     u = sum((q - 1) if w else -1 for q, w in lista)
     cm = sum(q for q, _ in lista) / n
     return f"{nombre}: {n} · {100 * g / n:.0f}% · yield {100 * u / n:+.0f}% · cuota {cm:.2f}"
+
+
+def no_favorito(c):
+    x, y = apuesta(c, "ganador", "a"), apuesta(c, "ganador", "b")
+    if not (x and y):
+        return None
+    return x if x[0] > y[0] else y
+
+
+def meses(sel, fn):
+    """Yield mes a mes (para ver si aguanta o fue suerte de unas semanas)."""
+    por = defaultdict(list)
+    for c in sel:
+        x = fn(c)
+        if x:
+            por[c.get("mes", "?")].append(x)
+    out = []
+    for mes in sorted(por, key=lambda k: (k[3:], k[:2])):
+        L = por[mes]
+        u = sum((q - 1) if w else -1 for q, w in L)
+        out.append(f"{mes} {100 * u / len(L):+.0f}% ({len(L)})")
+    return " · ".join(out) or "-"
 
 
 def lado_pick(c):
@@ -343,9 +367,11 @@ def informe(R):
                 tr = [x for x in todo if lo <= x[0] < hi]
                 if tr:
                     L.append("   " + fila(f"cuota {lo:.2f}-{hi if hi < 99 else '+'}", tr))
+            L.append("   por meses: " + meses(sel, lambda c: apuesta(c, "ganador", lado_pick(c))))
             hc = [x for x in (apuesta(c, "handicap", lado_pick(c)) for c in sel) if x]
             if hc:
-                L.append("   " + fila("hándicap de puntos del pick", hc))
+                L.append("   " + fila("hándicap ±1,5 sets del pick", hc))
+                L.append("      por meses: " + meses(sel, lambda c: apuesta(c, "handicap", lado_pick(c))))
             for ou in ("over", "under"):
                 tt = [x for x in (apuesta(c, "total", ou) for c in sel) if x]
                 if tt:
@@ -363,6 +389,11 @@ def informe(R):
             L.append(f"{txt} · en el histórico: {r['conteo'].get(tp, 0)} partidos")
             if fav:
                 L.append("   " + fila("favorito", fav) + " | " + fila("no favorito", und))
+                L.append("   no favorito por meses: " + meses(sel, no_favorito))
+                for lo, hi in ((1.0, 2.0), (2.0, 2.4), (2.4, 99)):
+                    tr = [x for x in und if lo <= x[0] < hi]
+                    if tr:
+                        L.append("   " + fila(f"no favorito cuota {lo:.2f}-{hi if hi < 99 else '+'}", tr))
         L.append("")
     L.append("Cómo leerlo: n · % acierto · yield · cuota media. Solo es fiable si el yield es "
              "positivo en las DOS partes y hay bastantes apuestas (50+).")
