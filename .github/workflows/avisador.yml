@@ -60,6 +60,9 @@ jobs:
           FILTRO_NOCHE: "0"
           # ~55 min seguidos vigilando (la siguiente ejecucion ya espera en cola)
           RUN_SECONDS: "3300"
+          # 🟢 100 € · 🔵 B 50 € · ⚪ POTENCIAL 50 € (cuota minima 1.45 en todos)
+          AVISAR_B: "1"
+          AVISAR_POTENCIAL: "1"
         run: python tt_alerts.py
 
       - name: Guardar memoria
