@@ -64,106 +64,107 @@ fecha,hora,tipo,pick,rival,h2h_pick,h2h_rival,aviso_puntos,match_id,resultado,ma
 2026-11-12,04:00,OFICIAL,Bayer A.,Vizek M.,,,no,b13436196,P,2-3,antes,normal,si,,,162,1.44,1.44
 2026-11-12,14:30,OFICIAL,Dousek T.,Wawrosz P.,,,no,b13440375,P,0-3,antes,normal,si,,,180,1.57,1.57
 2026-11-12,14:30,OFICIAL,Ruzicka J.,Postelt T.,,,no,b13441298,P,2-3,vivo,normal,si,,,181,2.00,2.00
-2026-11-12,14:30,POTENCIAL,Stefek M.,Malek L.,,,no,b13440380,G,3-1,vivo,,no,,,,,
+2026-11-12,14:30,POTENCIAL,Stefek M.,Malek L.,,,no,b13440380,G,3-1,vivo,,no,,,,2.50,2.50
 2026-11-12,18:30,OFICIAL,Just F.,Dousa T.,,,no,b13446247,G,3-1,antes,normal,si,,,187,1.44,1.44
 2026-11-12,22:30,OFICIAL,Trinta M.,Kolenic T.,,,no,b13441330,P,0-3,antes,normal,si,,,196,2.00,2.00
-2026-11-12,22:30,POTENCIAL,Krejci R.,Brozhik K.,,,no,b13446693,G,3-1,antes,,no,,,,,
+2026-11-12,22:30,POTENCIAL,Krejci R.,Brozhik K.,,,no,b13446693,G,3-1,antes,,no,,,,2.10,2.10
 2026-11-12,22:30,OFICIAL,Vedmoch M.,Fojt P.,,,no,b13442154,G,3-2,antes,normal,si,,,199,1.40,1.40
-2026-11-13,04:00,POTENCIAL,Klement M.,Skakal M.,,,no,b13442167,G,3-1,antes,,no,,,,,
-2026-11-13,14:30,POTENCIAL,Sychra M.,Vejvoda V.,,,no,b13445722,P,0-3,antes,,no,,,,,
-2026-11-13,14:30,POTENCIAL,Vavrecka R.,Schwan J.,,,no,b13445956,G,3-2,antes,,no,,,,,
-2026-11-13,18:00,OFICIAL B,Simecek J.,Pagac Z.,,,,b13445721,G,3-0,antes,,no,,,,,
-2026-11-13,18:30,POTENCIAL,Holub M.,Kypr T.,,,no,b13446177,P,1-3,antes,,no,,,,,
+2026-11-13,04:00,POTENCIAL,Klement M.,Skakal M.,,,no,b13442167,G,3-1,antes,,no,,,,2.75,2.75
+2026-11-13,14:30,POTENCIAL,Sychra M.,Vejvoda V.,,,no,b13445722,P,0-3,antes,,no,,,,2.20,2.20
+2026-11-13,14:30,POTENCIAL,Vavrecka R.,Schwan J.,,,no,b13445956,G,3-2,antes,,no,,,,2.00,2.00
+2026-11-13,18:00,OFICIAL B,Simecek J.,Pagac Z.,,,,b13445721,G,3-0,antes,,no,,,,1.44,1.44
+2026-11-13,18:30,POTENCIAL,Holub M.,Kypr T.,,,no,b13446177,P,1-3,antes,,no,,,,2.25,2.25
 2026-11-13,18:30,OFICIAL,Peter J.,Kocian V.,,,no,b13446366,P,0-3,antes,normal,si,1.70,120,221,1.67,1.67
 2026-11-13,22:30,OFICIAL,Heczko D.,Blejchar M.,,,no,b13446071,G,3-2,antes,normal,si,1.49,120,230,1.50,1.50
 2026-11-14,10:30,OFICIAL,Hyrsl J.,Pantak J.,,,no,b13453315,G,3-2,vivo,normal,si,,,251,1.67,1.67
 2026-11-14,18:30,OFICIAL,Nohejl V.,Stefek M.,,,no,b13451406,P,2-3,antes,normal,si,1.67,120,267,1.73,1.73
-2026-11-14,18:30,POTENCIAL,Sychra M.,Brazda A.,,,no,b13451281,G,3-0,antes,,no,,,,,
+2026-11-14,18:30,POTENCIAL,Sychra M.,Brazda A.,,,no,b13451281,G,3-0,antes,,no,,,,1.67,1.67
 2026-11-14,22:30,OFICIAL,Vondrak M.,Sychra M.,,,no,b13451114,G,3-1,antes,normal,si,1.64,120,276,1.83,1.50
-2026-11-14,22:30,OFICIAL B,Jemelka L.,Gebek E.,,,,b13451105,G,3-0,antes,,no,,,,,
+2026-11-14,22:30,OFICIAL B,Jemelka L.,Gebek E.,,,,b13451105,G,3-0,antes,,no,,,,1.80,1.80
 2026-11-15,04:00,OFICIAL,Potensky J.,Pantak J.,,,no,b13458419,P,1-3,antes,normal,si,,,285,1.67,1.67
 2026-11-15,10:30,OFICIAL,Kraninger T.,Varecha P.,,,no,b13456931,G,3-0,antes,normal,si,2.04,120,291,2.50,2.00
-2026-11-15,10:30,POTENCIAL,Blejchar M.,Levicky J.,,,no,b13455212,P,1-3,vivo,,no,,,,,
+2026-11-15,10:30,POTENCIAL,Blejchar M.,Levicky J.,,,no,b13455212,P,1-3,vivo,,no,,,,1.83,1.83
 2026-11-15,18:30,OFICIAL,Hrabec J.,Chovanec P.,,,no,b13456337,G,3-1,antes,normal,si,2.04,120,300,2.20,1.91
-2026-11-16,04:00,POTENCIAL,Louda J.,Franek T.,,,no,b13455217,P,0-3,antes,,no,,,,,
+2026-11-16,04:00,POTENCIAL,Louda J.,Franek T.,,,no,b13455217,P,0-3,antes,,no,,,,3.25,3.25
 2026-11-16,14:30,OFICIAL,Skacelik R.,Machander D.,,,no,b13460744,G,3-1,antes,normal,si,1.74,120,329,1.80,1.73
 2026-11-17,04:00,OFICIAL,Tazler J.,Regner M.,,,no,b13460818,P,1-3,antes,normal,si,,,348,1.80,1.67
 2026-11-17,05:30,POTENCIAL,Plachy J.,Fojt P.,,,si,b13469888,G,3-1,antes,,no,,,,,
-2026-11-17,10:30,POTENCIAL,Rychtar J.,Koch J.,,,no,b13465640,P,1-3,antes,,no,,,,,
+2026-11-17,10:30,POTENCIAL,Rychtar J.,Koch J.,,,no,b13465640,P,1-3,antes,,no,,,,3.75,3.75
 2026-11-17,18:30,OFICIAL,Vavrecka M.,Nadymacek F.,,,no,b13465619,G,3-1,antes,normal,si,1.64,120,374,1.40,1.28
 2026-11-17,22:30,OFICIAL,Unzeitig D.,Bereiter M.,,,no,b13465829,P,1-3,antes,normal,si,1.64,120,382,1.83,1.67
 2026-11-18,04:00,OFICIAL,Fojt P.,Darin K.,,,no,b13465200,G,3-1,antes,normal,si,,,392,1.50,1.50
 2026-11-18,10:30,OFICIAL,Regner M.,Vejvoda V.,,,no,b13471454,G,3-1,antes,normal,si,1.88,120,402,2.10,1.91
-2026-11-18,22:00,OFICIAL B,Koubek V.,Pilch J.,,,,b13472160,G,3-1,antes,,no,,,,,
-2026-11-18,22:30,POTENCIAL,Mares E.,Vales J.,,,no,b13472059,G,3-2,antes,,no,,,,,
-2026-11-19,04:00,POTENCIAL,Urbaniec R.,Svacha O.,,,si,b13472040,P,1-3,antes,,no,,,,,
+2026-11-18,22:00,OFICIAL B,Koubek V.,Pilch J.,,,,b13472160,G,3-1,antes,,no,,,,1.80,1.80
+2026-11-18,22:30,POTENCIAL,Mares E.,Vales J.,,,no,b13472059,G,3-2,antes,,no,,,,1.80,1.80
+2026-11-19,04:00,POTENCIAL,Urbaniec R.,Svacha O.,,,si,b13472040,P,1-3,antes,,no,,,,1.80,1.80
 2026-11-19,10:30,OFICIAL,Louda J.,Tazler J.,,,no,b13476518,P,2-3,antes,normal,si,1.68,120,428,1.67,1.53
 2026-11-19,14:30,OFICIAL,Paril O.,Zika T.,,,no,b13476022,G,3-2,antes,normal,si,,,438,2.10,1.83
 2026-11-19,22:30,OFICIAL,Prokupek J.,Sochor M.,,,no,b13481657,G,3-1,antes,normal,si,1.87,120,454,2.00,2.00
 2026-11-20,04:00,OFICIAL,Zahradka M.,Klimenta M.,,,no,b13476715,P,1-3,antes,normal,si,,,462,2.20,2.20
 2026-11-20,10:30,OFICIAL,Urbaniec R.,Nemec S.,,,no,b13481932,G,3-0,antes,normal,si,1.67,120,473,1.61,1.61
-2026-11-20,14:30,OFICIAL B,Motak J.,Matysek V.,,,,b13483658,P,2-3,antes,,no,,,,,
+2026-11-20,14:30,OFICIAL B,Motak J.,Matysek V.,,,,b13483658,P,2-3,antes,,no,,,,2.20,2.20
 2026-11-20,14:30,OFICIAL,Byrtus S.,Skacelik R.,,,no,b13481570,G,3-1,antes,normal,si,,,489,2.20,2.00
 2026-11-20,18:30,OFICIAL,Plachy J.,Kolar M.,,,no,b13483549,G,3-1,antes,normal,si,,,502,1.33,1.25
-2026-11-20,22:30,POTENCIAL,Prokupek J.,Holovatiuk Y.,,,no,b13481442,G,3-2,antes,,no,,,,,
+2026-11-20,22:30,POTENCIAL,Prokupek J.,Holovatiuk Y.,,,no,b13481442,G,3-2,antes,,no,,,,2.10,2.10
 2026-11-21,10:30,OFICIAL,Havrda L.,Novotny L.,,,no,b13486476,G,3-0,antes,normal,si,1.94,120,524,2.10,1.91
 2026-11-21,18:30,OFICIAL,Wagner R.,Huk M.,,,no,b13486753,G,3-1,antes,normal,si,,,530,1.73,1.73
 2026-11-21,18:30,POTENCIAL,Becak M.,Levicky J.,,,no,b13490051,G,3-0,antes,,no,,,,,
 2026-11-21,22:30,OFICIAL,Kocian V.,Kolek D.,,,no,b13486376,P,1-3,antes,normal,si,1.98,120,547,1.80,1.83
 2026-11-22,04:00,OFICIAL,Sulava L.,Strnad 1964 J.,,,no,b13485455,P,1-3,antes,normal,si,2.09,120,557,2.00,2.00
 2026-11-22,14:30,OFICIAL,Heczko M.,Byrtus S.,,,no,b13491344,G,3-2,antes,normal,si,1.81,120,584,1.83,1.61
-2026-11-22,22:30,POTENCIAL,Prokupek J.,Postelt V.,,,no,b13491780,P,1-3,antes,,no,,,,,
+2026-11-22,22:30,POTENCIAL,Prokupek J.,Postelt V.,,,no,b13491780,P,1-3,antes,,no,,,,2.25,2.25
 2026-11-23,04:30,OFICIAL,Chalupa M.,Zuzanek J.,,,no,b13491749,G,3-1,antes,normal,si,,,599,1.40,1.40
-2026-11-23,10:30,POTENCIAL,Kulhanek T.,Trefny J.,,,no,b13495411,P,1-3,antes,,no,,,,,
+2026-11-23,10:30,POTENCIAL,Kulhanek T.,Trefny J.,,,no,b13495411,P,1-3,antes,,no,,,,2.20,2.20
 2026-11-23,10:30,OFICIAL,Cermak V.,Just F.,,,no,b13495476,G,3-0,antes,normal,si,1.64,120,603,1.44,1.44
-2026-11-23,14:30,POTENCIAL,Chalupa M.,Regner M.,,,no,b13495638,G,3-1,antes,,no,,,,,
+2026-11-23,14:30,POTENCIAL,Chalupa M.,Regner M.,,,no,b13495638,G,3-1,antes,,no,,,,1.80,1.80
 2026-11-23,14:30,OFICIAL,Rybar V.,Banot P.,,,no,b13495709,G,3-2,antes,normal,si,,,613,2.20,1.91
 2026-11-23,14:30,OFICIAL,Byrtus S.,Rinka A.,,,no,b13495470,P,0-3,antes,normal,si,,,614,2.10,1.91
 2026-11-24,10:30,OFICIAL,Varecha P.,Sionkala E.,,,no,b13499393,G,3-1,antes,normal,si,1.63,120,657,1.83,1.53
 2026-11-24,10:30,OFICIAL,Derco M.,Skulina B.,,,no,b13499351,G,3-2,antes,normal,si,1.60,120,663,1.40,1.40
-2026-11-24,10:30,POTENCIAL,Sobisek M.,Trefny J.,,,no,b13499521,P,2-3,antes,,no,,,,,
-2026-11-24,14:30,OFICIAL B,Havlicek V.,Dolezal V.,,,,b13500047,G,3-2,antes,,no,,,,,
+2026-11-24,10:30,POTENCIAL,Sobisek M.,Trefny J.,,,no,b13499521,P,2-3,antes,,no,,,,1.73,1.73
+2026-11-24,14:30,OFICIAL B,Havlicek V.,Dolezal V.,,,,b13500047,G,3-2,antes,,no,,,,1.57,1.57
 2026-11-24,14:30,OFICIAL,Klusacek P.,Smrcek M.,,,no,b13500024,P,1-3,antes,normal,si,1.86,120,680,1.83,1.83
 2026-11-24,18:30,OFICIAL,Kolenic T.,Briza F.,,,no,b13499615,G,3-1,antes,normal,si,2.04,120,697,2.00,2.00
-2026-11-24,22:30,POTENCIAL,Barta M.,Nohejl T.,,,no,b13499778,G,3-2,vivo,,no,,,,,
-2026-11-25,04:30,OFICIAL B,Klusacek P.,Smrcek M.,,,,b13499887,P,0-3,antes,,no,,,,,
+2026-11-24,22:30,POTENCIAL,Barta M.,Nohejl T.,,,no,b13499778,G,3-2,vivo,,no,,,,2.62,2.62
+2026-11-25,04:30,OFICIAL B,Klusacek P.,Smrcek M.,,,,b13499887,P,0-3,antes,,no,,,,1.80,1.80
 2026-11-25,10:30,OFICIAL,Zeman L.,Kycelt J.,,,no,b13504467,P,1-3,antes,normal,si,1.75,120,720,1.80,1.80
 2026-11-25,14:30,OFICIAL,Zika T.,Navedla M.,,,no,b13503885,G,3-2,antes,normal,si,1.75,120,732,1.80,1.50
 2026-11-25,18:30,OFICIAL,Andrle T.,Stefek M.,,,no,b13503743,G,3-2,antes,normal,si,1.70,120,741,1.73,1.36
-2026-11-25,22:30,POTENCIAL,Kern L.,Benek J.,,,no,b13504780,P,2-3,antes,,no,,,,,
+2026-11-25,22:30,POTENCIAL,Kern L.,Benek J.,,,no,b13504780,P,2-3,antes,,no,,,,3.50,3.50
 2026-11-25,22:30,OFICIAL,Kuba V.,Jungman F.,,,no,b13505024,G,3-0,antes,normal,si,1.71,120,755,1.73,1.57
-2026-11-26,03:30,OFICIAL B,Bayer A.,Sobisek M.,,,,b13504733,G,3-2,antes,,no,,,,,
+2026-11-26,03:30,OFICIAL B,Bayer A.,Sobisek M.,,,,b13504733,G,3-2,antes,,no,,,,1.57,1.57
 2026-11-26,04:30,OFICIAL,Zmuda P.,Sobisek M.,,,si,b13505031,G,3-1,antes,normal,si,,,763,1.61,1.61
 2026-11-26,18:30,OFICIAL,Polasek R.,Vavrecka M.,,,no,b13508896,G,3-1,antes,normal,si,1.59,120,781,1.57,1.44
 2026-11-26,22:30,OFICIAL,Hanel P.,Becak M.,,,no,b13516261,P,1-3,antes,normal,si,2.00,120,792,,
 2026-11-26,22:30,OFICIAL,Simecek J.,Kypr T.,,,si,b13509363,P,2-3,antes,normal,si,2.04,120,799,2.50,2.20
-2026-11-27,04:00,OFICIAL B,Vejvoda V.,Tazler J.,,,,b13517187,G,3-2,antes,,no,,,,,
+2026-11-27,04:00,OFICIAL B,Vejvoda V.,Tazler J.,,,,b13517187,G,3-2,antes,,no,,,,1.61,1.61
 2026-11-27,04:30,OFICIAL,Trefny J.,Cermak V.,,,no,b13509456,G,3-1,vivo,normal,si,,,806,2.50,2.50
-2026-11-27,10:30,POTENCIAL,Hruska Sr V.,Chalupnicek M.,,,no,b13514235,P,0-3,antes,,no,,,,,
+2026-11-27,10:30,POTENCIAL,Hruska Sr V.,Chalupnicek M.,,,no,b13514235,P,0-3,antes,,no,,,,1.83,1.83
 2026-11-27,10:30,OFICIAL,Saleny P.,Robin Wagner M.,,,no,b13514251,G,3-2,antes,normal,si,2.15,120,812,2.38,2.38
 2026-11-27,18:30,OFICIAL,Holub M.,Pagac Z.,,,no,b13514294,P,0-3,antes,normal,si,1.80,120,823,1.80,1.57
 2026-11-27,22:30,OFICIAL,Wolf F.,Zahradka M.,,,no,b13514457,G,3-1,antes,normal,si,1.95,120,832,2.00,1.73
 2026-11-27,22:30,OFICIAL,Milota T.,Priesol D.,,,no,b13516839,G,3-2,antes,normal,si,1.39,120,837,1.40,1.40
 2026-11-28,04:30,OFICIAL,Hasmanda R.,Pleskot J.,,,no,b13514139,P,0-3,antes,normal,si,,,844,1.53,1.53
-2026-11-28,04:00,OFICIAL B,Pycha P.,Bayer A.,,,,b13514141,P,1-3,antes,,no,,,,,
+2026-11-28,04:00,OFICIAL B,Pycha P.,Bayer A.,,,,b13514141,P,1-3,antes,,no,,,,1.67,1.67
 2026-11-28,14:30,OFICIAL,Jasek M.,Kowolowski M.,,,no,b13519803,P,0-3,antes,normal,si,2.46,120,855,2.62,2.38
 2026-11-28,22:30,OFICIAL,Zientek Z.,Kolek M.,,,no,b13519205,G,3-2,antes,normal,si,1.95,120,867,2.00,1.83
 2026-11-29,10:30,CASI,Sulava L.,Syroha M.,,,si,b13524768,P,1-3,antes,casi,si,,,881,1.57,1.44
 2026-11-29,14:30,OFICIAL,Berdych P.,Hruska Sr V.,,,no,b13524959,G,3-0,antes,normal,si,,,892,1.91,1.91
-2026-11-29,14:30,OFICIAL B,Vantuch T.,Foltynek J.,,,,b13524708,G,3-0,antes,,no,,,,,
+2026-11-29,14:30,OFICIAL B,Vantuch T.,Foltynek J.,,,,b13524708,G,3-0,antes,,no,,,,1.73,1.73
 2026-11-29,18:30,OFICIAL,Zuzanek J.,Vizek M.,,,no,b13524775,G,3-1,antes,normal,si,1.74,120,902,1.73,1.83
 2026-11-30,18:30,CASI,Nohejl M.,Robin Wagner M.,,,si,b13528662,G,3-1,antes,casi,si,,,925,2.20,2.38
-2026-12-01,10:00,OFICIAL B,Sulava L.,Chalupnicek M.,,,,b13533371,G,3-1,antes,,no,,,,,
-2026-12-01,10:30,POTENCIAL,Hruska Sr V.,Strnad 1964 J.,,,no,b13533367,P,2-3,antes,,no,,,,,
+2026-12-01,10:00,OFICIAL B,Sulava L.,Chalupnicek M.,,,,b13533371,G,3-1,antes,,no,,,,1.40,1.40
+2026-12-01,10:30,POTENCIAL,Hruska Sr V.,Strnad 1964 J.,,,no,b13533367,P,2-3,antes,,no,,,,2.25,2.25
 2026-12-01,14:30,OFICIAL,Taichman I.,Smetka P.,,,no,b13534046,G,3-1,antes,normal,si,,,936,1.67,1.40
 2026-12-01,18:30,OFICIAL,Berdych P.,Grohsgott J.,,,no,b13534098,G,3-2,antes,normal,si,,,943,1.30,1.30
-2026-12-01,22:30,POTENCIAL,Barta M.,Framberk J.,,,no,b13533671,P,2-3,antes,,no,,,,,
+2026-12-01,22:30,POTENCIAL,Barta M.,Framberk J.,,,no,b13533671,P,2-3,antes,,no,,,,2.25,2.25
 2026-12-01,22:30,OFICIAL,Jasek M.,Hrachovec J.,,,no,b13533794,P,2-3,antes,normal,si,1.85,120,955,1.83,2.00
-2026-12-01,22:30,OFICIAL B,Hanel P.,Hrabec J.,,,,b13533745,G,3-1,antes,,no,,,,,
+2026-12-01,22:30,OFICIAL B,Hanel P.,Hrabec J.,,,,b13533745,G,3-1,antes,,no,,,,1.36,1.36
 2026-12-01,22:30,CASI,Necas M.,Kolar M.,,,si,b13533921,P,1-3,vivo,casi,si,,,960,1.91,1.91
-2026-12-02,03:30,OFICIAL B,Picek P.,Smrcek M.,,,,b13533962,P,0-3,antes,,no,,,,,
-2026-12-02,04:30,POTENCIAL,Klimenta M.,Huk M.,,,no,b13533796,P,1-3,antes,,no,,,,,
-2026-12-02,14:30,OFICIAL B,Paril O.,Zika T.,,,,b13538268,G,3-0,antes,,no,,,,,
+2026-12-02,03:30,OFICIAL B,Picek P.,Smrcek M.,,,,b13533962,P,0-3,antes,,no,,,,1.61,1.61
+2026-12-02,04:30,POTENCIAL,Klimenta M.,Huk M.,,,no,b13533796,P,1-3,antes,,no,,,,1.80,1.80
+2026-12-02,14:30,OFICIAL B,Paril O.,Zika T.,,,,b13538268,G,3-0,antes,,no,,,,1.91,1.91
 2026-12-02,22:30,OFICIAL,Barta M.,Hasmanda R.,,,no,b13538455,P,1-3,antes,normal,si,2.92,120,994,3.00,2.62
-2026-12-03,03:30,OFICIAL B,Strnad 1964 J.,Mazanek S.,,,,b13538597,P,0-3,vivo,,no,,,,,
-2026-12-03,14:30,OFICIAL,Skacelik R.,Blejchar M.,,,no,b13543418,G,3-2,antes,normal,si,,,1012,1.61,1.57
+2026-12-03,03:30,OFICIAL B,Strnad 1964 J.,Mazanek S.,,,,b13538597,P,0-3,vivo,,no,,,,1.80,1.80
+2026-12-03,14:30,OFICIAL,Skacelik R.,Blejchar M.,,,no,b13543418,G,3-2,antes,normal,si,1.52,100,1012,1.61,1.57
+2026-12-03,18:30,OFICIAL,Klement M.,Nohejl M.,,,no,b13543699,,,antes,normal,si,,,1025,2.10,
