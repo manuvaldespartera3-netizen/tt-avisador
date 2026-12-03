@@ -167,4 +167,5 @@ fecha,hora,tipo,pick,rival,h2h_pick,h2h_rival,aviso_puntos,match_id,resultado,ma
 2026-12-02,22:30,OFICIAL,Barta M.,Hasmanda R.,,,no,b13538455,P,1-3,antes,normal,si,2.92,120,994,3.00,2.62
 2026-12-03,03:30,OFICIAL B,Strnad 1964 J.,Mazanek S.,,,,b13538597,P,0-3,vivo,,no,,,,1.80,1.80
 2026-12-03,14:30,OFICIAL,Skacelik R.,Blejchar M.,,,no,b13543418,G,3-2,antes,normal,si,1.52,100,1012,1.61,1.57
-2026-12-03,18:30,OFICIAL,Klement M.,Nohejl M.,,,no,b13543699,,,antes,normal,si,,,1025,2.10,
+2026-12-03,18:30,OFICIAL,Klement M.,Nohejl M.,,,no,b13543699,P,1-3,antes,normal,si,,,1025,2.10,2.10
+2026-12-03,18:30,CASI,Nadymacek F.,Urbaniec R.,,,si,b13543499,G,3-0,antes,casi,si,,,1026,1.67,1.53
