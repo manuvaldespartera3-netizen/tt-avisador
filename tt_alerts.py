@@ -869,6 +869,12 @@ def summary_text(today):
     lines.append(_dinero("  Total", nuevo))
     for c, tipos in col:
         lines.append(_dinero(f"  {c}", [p for p in nuevo if p.get("tipo") in tipos]))
+    vivas = [p for p in nuevo if p.get("cuota") not in ("", None, "no") and p.get("apuesta")
+             and not p.get("resultado")]
+    if vivas:
+        lines.append(f"  ⏳ En juego: {len(vivas)} apuesta{'s' if len(vivas) > 1 else ''} · "
+                     f"{sum(float(_num(p['apuesta']) or 0) for p in vivas):.0f} € ("
+                     + ", ".join(f"{color_de(p.get('tipo'))} {p['pick'].split()[0]}" for p in vivas) + ")")
     sin = [p for p in nuevo if p.get("enviado") == "si" and p.get("msg_id") and not p.get("cuota")]
     if sin:
         lines.append(f"  ✍️ Avisados sin apuntar: {len(sin)} (cuentan solo en el oculto)")
