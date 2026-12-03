@@ -1,0 +1,96 @@
+name: Bajar datos para patrones
+
+# Baja en bruto el historico de una liga (partidos, sets, puntos y cuotas de
+# Bet365 de apertura y cierre) por trozos de dias, y se encadena solo hasta
+# terminar. Al acabar avisa por Telegram. Solo LEE datos: no toca los bots.
+on:
+  workflow_dispatch:
+    inputs:
+      liga:
+        description: "15004 = Setka · 15005 = TT Cup · 19039 = Liga Pro"
+        default: "15004"
+      desde:
+        description: "Dias atras donde empieza este trozo"
+        default: "300"
+      hasta:
+        description: "Dias atras donde acaba este trozo"
+        default: "240"
+      paso:
+        description: "Dias por trozo"
+        default: "60"
+      intento:
+        description: "No tocar"
+        default: "1"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: bajar-datos
+  cancel-in-progress: false
+
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bajar
+        id: bajar
+        env:
+          BETSAPI_TOKEN: ${{ secrets.BETSAPI_TOKEN }}
+          FUENTE_DATOS: "betsapi"
+          LIGA: ${{ github.event.inputs.liga }}
+          DESDE: ${{ github.event.inputs.desde }}
+          HASTA: ${{ github.event.inputs.hasta }}
+          MAX_HORA: "1100"
+          MAX_MIN: "320"
+        run: python tt_datos.py
+
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "tt-avisador"
+          git config user.email "tt-avisador@users.noreply.github.com"
+          git add datos/ 2>/dev/null || true
+          git commit -m "Datos ${{ github.event.inputs.liga }} ${{ github.event.inputs.desde }}-${{ github.event.inputs.hasta }}" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+      - name: Siguiente trozo (o aviso de fin)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TG: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ secrets.MY_CHAT_ID }}
+          LIGA: ${{ github.event.inputs.liga }}
+          DESDE: ${{ github.event.inputs.desde }}
+          HASTA: ${{ github.event.inputs.hasta }}
+          PASO: ${{ github.event.inputs.paso }}
+          INTENTO: ${{ github.event.inputs.intento }}
+          COMPLETO: ${{ steps.bajar.outputs.completo }}
+        run: |
+          avisar() { curl -s -X POST "https://api.telegram.org/bot$TG/sendMessage" \
+                       --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$1" > /dev/null || true; }
+          if [ "$COMPLETO" != "si" ]; then
+            if [ "$INTENTO" -ge 4 ]; then
+              avisar "⚠️ Bajar datos ($LIGA, días $DESDE-$HASTA): no se completa tras 4 intentos. Avisa a Claude."
+              exit 0
+            fi
+            gh workflow run datos.yml --ref main -R "${{ github.repository }}" \
+              -f liga=$LIGA -f desde=$DESDE -f hasta=$HASTA -f paso=$PASO -f intento=$((INTENTO+1))
+            exit 0
+          fi
+          if [ "$HASTA" -le 0 ]; then
+            avisar "✅ Datos de la liga $LIGA descargados (todos los trozos). Ya puedes decírselo a Claude."
+            exit 0
+          fi
+          NUEVO=$(( HASTA - PASO )); [ "$NUEVO" -lt 0 ] && NUEVO=0
+          gh workflow run datos.yml --ref main -R "${{ github.repository }}" \
+            -f liga=$LIGA -f desde=$HASTA -f hasta=$NUEVO -f paso=$PASO -f intento=1
+
