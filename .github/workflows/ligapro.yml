@@ -73,8 +73,11 @@ jobs:
           GRUPOS5: "1"
           ESTRELLAS: "0"
           FILTRO_NOCHE: "0"
-          CUOTA_NORMAL: "1.60"
-          CUOTA_ESTRELLA: "1.60"
+          CUOTA_NORMAL: "1.40"
+          CUOTA_ESTRELLA: "1.40"
+          # 🟢 100 € · ⚪ POTENCIAL 50 € · 🔵 B no (en Liga Pro no da dinero)
+          AVISAR_B: "0"
+          AVISAR_POTENCIAL: "1"
           STATE_FILE: state_ligapro.json
           PICKS_FILE: datos/picks_ligapro.csv
           POLL_SECONDS: "60"
