@@ -1,11 +1,18 @@
 name: Estudio de opciones
 
-# Estudio con el historico real de BetsAPI (ultimos 60 dias): cuanto acertarian y
-# que yield darian todas las opciones (oficial, casi, B, potencial, partidos
-# muertos, otros mercados y la liga Setka Cup). Solo LEE datos: no toca los bots.
-# Tarda unas 3-4 horas (va despacio para no quitar consultas a los bots).
+# Estudio con el historico real de BetsAPI: cuanto acertarian y que yield darian
+# todas las opciones (oficial, casi, B, potencial, partidos muertos y otros
+# mercados), mes a mes. Solo LEE datos: no toca los bots. Va despacio a proposito
+# para no quitar consultas a los bots (unas 3-4 horas por liga con 300 dias).
 on:
   workflow_dispatch:
+    inputs:
+      dias:
+        description: "Dias hacia atras (300 = 10 meses)"
+        default: "300"
+      ligas:
+        description: "15005 = TT Cup · 19039 = Liga Pro · 15004 = Setka (separadas por comas)"
+        default: "15005"
 
 permissions:
   contents: write
@@ -25,10 +32,11 @@ jobs:
         env:
           BETSAPI_TOKEN: ${{ secrets.BETSAPI_TOKEN }}
           FUENTE_DATOS: "betsapi"
-          DIAS: "60"
-          LIGAS_ESTUDIO: "15005,19039,15004"
+          DIAS: ${{ github.event.inputs.dias || '300' }}
+          LIGAS_ESTUDIO: ${{ github.event.inputs.ligas || '15005' }}
           MAX_HORA: "1000"
-          MAX_CUOTAS: "1000"
+          MAX_CUOTAS: "2500"
+          EST_OUT: "backtest/estudio_${{ github.event.inputs.ligas || '15005' }}"
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           MY_CHAT_ID: ${{ secrets.MY_CHAT_ID }}
         run: python tt_estudio.py
@@ -38,7 +46,7 @@ jobs:
         run: |
           git config user.name "tt-avisador"
           git config user.email "tt-avisador@users.noreply.github.com"
-          git add backtest/estudio.txt backtest/estudio_datos.json 2>/dev/null || true
+          git add backtest/estudio_*/ 2>/dev/null || true
           git commit -m "Estudio de opciones" || exit 0
           git pull --rebase || true
           git push || true
