@@ -686,10 +686,14 @@ def late_text(r, cal):
     m = r["match"]
     sa, sb = m.live or (0, 0)
     star = "⭐ " if cal == "estrella" else ""
-    cuota = CUOTA_ESTRELLA if cal == "estrella" else CUOTA_NORMAL
-    return (f"🟢 SE CUMPLIÓ → {star}PICK OFICIAL {r['pick'].upper()} vs {r['vs']} · {m.time}\n"
+    if kind(r) == "POTENCIAL":
+        col, tipo, stake, cuota = "⚪", "PICK POTENCIAL", STAKE_EXTRA, CUOTA_EXTRA
+    else:
+        col, tipo, stake = "🟢", f"{star}PICK OFICIAL", STAKE_VERDE
+        cuota = CUOTA_ESTRELLA if cal == "estrella" else CUOTA_NORMAL
+    return (f"{col} SE CUMPLIÓ → {tipo} {r['pick'].upper()} vs {r['vs']} · {m.time}\n"
             f"🔴 El partido ya ha empezado ({m.a} {sa}-{sb} {m.b} en sets).\n"
-            f"Si apostaste con el 🔔, está bien hecho. Si no, solo en vivo: {STAKE_VERDE} € y cuota ≥ {cuota}.\n"
+            f"Si apostaste con el 🔔, está bien hecho. Si no, solo en vivo: {stake} € y cuota ≥ {cuota}.\n"
             + RESPONDE)
 
 
@@ -1230,20 +1234,29 @@ def outcome(r, g, pm, f):
     """Que pasa con el pick si el partido decisivo 'pm' acaba exactamente 'f'.
     Devuelve (simbolo, texto). ❓ = pick solo con una condicion de puntos (el texto la dice)."""
     m = r["match"]
-    if kind(r) != "OFICIAL":
-        return "❌", "solo potencial"
-    r2 = safe_pick(g, m, r["pick"], {pm.order: [f]})
+    fx = {pm.order: [f]}
+    r2 = safe_pick(g, m, r["pick"], fx)
     if not r2:
-        sc = pts_scan(r, g, pm, f)
+        sc = pts_scan(r, g, pm, f) if kind(r) == "OFICIAL" else "no"
         if sc == "si":
             r2 = dict(r, warn=False)
         elif sc != "no":
             return "❓", sc
         else:
-            c = casi_pick(g, m, r["pick"], {pm.order: [f]})
+            c = casi_pick(g, m, r["pick"], fx)
             if c:
-                return "🟡", f"pick CASI seguro: {c} (cuota ≥ {CUOTA_NORMAL})"
-            r3 = g._eval_match(m, {pm.order: [f]})
+                return "🟡", f"pick CASI seguro: {c} · {STAKE_VERDE} € (cuota ≥ {CUOTA_NORMAL})"
+            # 🔵 B y ⚪ POTENCIAL (50 €), si estan activos
+            if AVISAR_B and extra_activo("OFICIAL B"):
+                rb = eval_b(g, m, fx)
+                if rb and rb["pick"] == r["pick"]:
+                    return "🔵", f"pick B · {STAKE_EXTRA} € (cuota ≥ {CUOTA_EXTRA})"
+            if AVISAR_POTENCIAL and extra_activo("POTENCIAL"):
+                rp = g._eval_match(m, fx)
+                if (rp and rp["pick"] == r["pick"] and kind(rp) == "POTENCIAL"
+                        and (not rp["warn"] or win_sure(g, m, r["pick"], fx))):
+                    return "⚪", f"pick POTENCIAL · {STAKE_EXTRA} € (cuota ≥ {CUOTA_EXTRA})"
+            r3 = g._eval_match(m, fx)
             return "❌", ("lo deciden los puntos" if r3 and r3["pick"] == r["pick"]
                          else "no hay pick seguro")
     rs = rival_sets(g, r2["vs"]) + ((f[0] if pm.a == r2["vs"] else f[1])
@@ -1251,7 +1264,12 @@ def outcome(r, g, pm, f):
     star = rs <= 2 and ESTRELLAS and not r2["warn"]
     if not star and is_night(m.time):
         return "❌", "oficial de noche sin ⭐"
-    return "✅", ("⭐ " if star else "") + f"pick (cuota ≥ {CUOTA_ESTRELLA if star else CUOTA_NORMAL})"
+    return "✅", (("⭐ " if star else "") + f"pick · {STAKE_VERDE} € "
+                 f"(cuota ≥ {CUOTA_ESTRELLA if star else CUOTA_NORMAL})")
+
+
+COLOR = {"✅": "🟢", "🟡": "🟢", "❓": "❓", "🔵": "🔵", "⚪": "⚪", "❌": "❌"}
+APOSTABLE = ("✅", "❓", "🟡", "🔵", "⚪")
 
 
 def full_heads_up_text(r, pm, g):
@@ -1259,14 +1277,14 @@ def full_heads_up_text(r, pm, g):
     m = r["match"]
     sa, sb = pm.live
     lines = [f"⏳ ATENTO (aún NO apuestes): {pm.a} {sa}-{sb} {pm.b}",
-             f"Posible PICK OFICIAL {r['pick'].upper()} vs {r['vs']} · {m.time}"]
+             f"Posible PICK {r['pick'].upper()} vs {r['vs']} · {m.time}"]
     for p in (pm.a, pm.b):
         parts = []
         for f in pm.possible_finals():
             if (f[0] > f[1]) != (p == pm.a):
                 continue
             sym, txt = outcome(r, g, pm, f)
-            parts.append(f"{'✅' if sym == '🟡' else sym} {max(f)}-{min(f)} {txt}")
+            parts.append(f"{COLOR[sym]} {max(f)}-{min(f)} {txt}")
         if parts:
             lines.append(f"Si gana {p}:  " + "  ·  ".join(parts))
     lines.append("Espera al 🔔 SET DECISIVO: ahí te digo si apostar.")
@@ -1330,44 +1348,43 @@ def early_text(tab, m, pick, vs, p0, p1):
 
 def preview_text(r, pm, g):
     """PREAVISO: posible pick y, para CADA resultado del partido del que depende,
-    si es pick seguro, pick solo con una condicion de puntos (dicha en numeros) o no."""
+    de que color seria (🟢 100 € · 🔵/⚪ 50 €), con condicion de puntos (❓) o nada (❌)."""
     m = r["match"]
     when = f" ({pm.time})" if pm.time else ""
     if pm.live:
         when = f" (va {pm.live[0]}-{pm.live[1]})"
-    lines = [f"📋 POSIBLE PICK OFICIAL {r['pick'].upper()} vs {r['vs']} · {m.time}",
+    lines = [f"📋 POSIBLE PICK {r['pick'].upper()} vs {r['vs']} · {m.time}",
              f"Depende de {pm.a} – {pm.b}{when}:"]
+
+    def marc(fs):
+        return " o ".join(f"{max(f)}-{min(f)}" for f in fs)
     for p in (pm.a, pm.b):
         res = [(f, outcome(r, g, pm, f)) for f in pm.possible_finals()
                if (f[0] > f[1]) == (p == pm.a)]
         if not res:
             continue
         nom = p.split()[0]
-        si = [f for f, o in res if o[0] == "✅"]
-        no = [f for f, o in res if o[0] == "❌"]
-        cond = [(f, o[1]) for f, o in res if o[0] == "❓"]
-        casi = [(f, o[1]) for f, o in res if o[0] == "🟡"]
-        def marc(fs):
-            return " o ".join(f"{max(f)}-{min(f)}" for f in fs)
-        if len(si) == len(res):
-            lines.append(f"✅ Gana {nom} (cualquier resultado) → {res[0][1][1]}")
+        if len({(o[0], o[1]) for _, o in res}) == 1 and res[0][1][0] != "❓":
+            sym, txt = res[0][1]
+            lines.append(f"{COLOR[sym]} Gana {nom} (cualquier resultado) → "
+                         + ("no hay pick" if sym == "❌" else txt))
             continue
-        if len(no) == len(res):
-            lines.append(f"❌ Gana {nom} → no hay pick")
-            continue
-        if si:
-            txt = next(o[1] for f, o in res if o[0] == "✅")
-            lines.append(f"✅ {nom} gana {marc(si)} → {txt}")
-        for f, txt in cond:
-            cond_, _, expl = txt.partition(" · ")
-            lines.append(f"❓ {nom} gana {max(f)}-{min(f)} → {cond_}")
-            if expl:
-                lines.append(f"   ({expl})")
-        for f, txt in casi:
-            lines.append(f"✅ {nom} gana {max(f)}-{min(f)} → {txt.replace('pick CASI seguro', 'pick (casi seguro')}"
-                         .replace(f"(cuota ≥ {CUOTA_NORMAL})", f"· cuota ≥ {CUOTA_NORMAL})"))
-        if no:
-            lines.append(f"❌ {nom} gana {marc(no)} → no hay pick")
+        grupos = {}
+        for f, (sym, txt) in res:
+            if sym == "❓":
+                cond_, _, expl = txt.partition(" · ")
+                lines.append(f"❓ {nom} gana {max(f)}-{min(f)} → 🟢 {STAKE_VERDE} € {cond_}")
+                if expl:
+                    lines.append(f"   ({expl})")
+                continue
+            grupos.setdefault((sym, txt if sym != "❌" else ""), []).append(f)
+        for (sym, txt), fs in grupos.items():
+            if sym == "❌":
+                continue
+            lines.append(f"{COLOR[sym]} {nom} gana {marc(fs)} → {txt}")
+        for (sym, txt), fs in grupos.items():
+            if sym == "❌":
+                lines.append(f"❌ {nom} gana {marc(fs)} → no hay pick")
     lines.append("Aún NO apuestes: te confirmo en cuanto acabe ese partido (con los puntos reales).")
     return "\n".join(lines)
 
@@ -1388,15 +1405,22 @@ def closing_set_text(r, pm, g):
         res = f"{max(f)}-{min(f)}"
         sym, txt = outcome(r, g, pm, f)
         if sym == "✅":
-            lines.append(f"✅ Si gana {p} ({res}) → {txt.replace('pick', 'PICK OFICIAL ' + r['pick'].upper())}"
+            lines.append(f"🟢 Si gana {p} ({res}) → {txt.replace('pick', 'PICK OFICIAL ' + r['pick'].upper(), 1)}"
                          f" · apuesta YA")
         elif sym == "❓":
-            lines.append(f"❓ Si gana {p} ({res}) → {txt.replace('PICK', 'PICK OFICIAL ' + r['pick'].upper())}"
+            lines.append(f"❓ Si gana {p} ({res}) → 🟢 {STAKE_VERDE} € "
+                         f"{txt.replace('PICK', 'PICK OFICIAL ' + r['pick'].upper())}"
                          f" · espera: te confirmo al acabar")
         elif sym == "🟡":
-            casi = txt.replace("pick CASI seguro: ", "").split(" (cuota")[0]
-            lines.append(f"✅ Si gana {p} ({res}) → PICK OFICIAL {r['pick'].upper()} (casi seguro: {casi})"
-                         f" (cuota ≥ {CUOTA_NORMAL}) · apuesta YA")
+            casi = txt.replace("pick CASI seguro: ", "").split(" · ")[0]
+            lines.append(f"🟢 Si gana {p} ({res}) → PICK OFICIAL {r['pick'].upper()} · {STAKE_VERDE} € "
+                         f"(cuota ≥ {CUOTA_NORMAL}) (casi seguro: {casi}) · apuesta YA")
+        elif sym == "🔵":
+            lines.append(f"🔵 Si gana {p} ({res}) → PICK B {r['pick'].upper()} · {STAKE_EXTRA} € "
+                         f"(cuota ≥ {CUOTA_EXTRA}) · apuesta YA")
+        elif sym == "⚪":
+            lines.append(f"⚪ Si gana {p} ({res}) → PICK POTENCIAL {r['pick'].upper()} · {STAKE_EXTRA} € "
+                         f"(cuota ≥ {CUOTA_EXTRA}) · apuesta YA")
         else:
             lines.append(f"❌ Si gana {p} ({res}) → NO apuestes ({txt})")
     if min(sa, sb) < 2:
@@ -1407,7 +1431,7 @@ def closing_set_text(r, pm, g):
                 if (f[0] > f[1]) != (p == pm.a):
                     continue
                 sym, _ = outcome(r, g, pm, f)
-                mapa.append(f"{p.split()[0]} {max(f)}-{min(f)} {'✅' if sym == '🟡' else sym}")
+                mapa.append(f"{p.split()[0]} {max(f)}-{min(f)} {COLOR[sym]}")
         lines.append("📋 Todos los casos: " + " · ".join(mapa))
     lines.append(f"Partido del pick: {m.time}")
     return "\n".join(lines)
@@ -1475,7 +1499,7 @@ def track_b(g, results, sent):
             return
         key = f"B|{m0.mid}|{rb['pick']}"
         if key in sent:
-            return
+            return rb
         sent.add(key)
         state["sent"].append(key)
         avisar = AVISAR_B and extra_activo("OFICIAL B")
@@ -1490,6 +1514,7 @@ def track_b(g, results, sent):
                       "cuota_aviso": odds_now(m0.mid, rb["pick"] == m0.a)})
         save_picks()
         print("OFICIAL B:", rb["pick"], "vs", rb["vs"], "(avisado)" if avisar else "(seguimiento)")
+        return rb
     except Exception as ex:
         print("WARN tipo B", ex)
 
@@ -1582,7 +1607,7 @@ def _avisos(groups, parsed=None, rapido=False):
         if pm.final or len(g.pending()) > 3:
             return      # grupo aun al principio: no hay picks posibles y saldria carisimo
         outs = {f: outcome(r, g, pm, f) for f in pm.possible_finals()}
-        if not any(o[0] in ("✅", "❓", "🟡") for o in outs.values()):
+        if not any(o[0] in APOSTABLE for o in outs.values()):
             return
         akey = f"{m.mid}|{r['pick']}"
         if pm.live is not None:
@@ -1640,7 +1665,10 @@ def _avisos(groups, parsed=None, rapido=False):
                               reason=f"{vs} ya eliminado", warn=True, casi=c)
                     results.append(rc)
                     todos.append(rc)
-        track_b(g, todos, sent)         # OFICIAL B (solo seguimiento) si no hay otro pick
+        rb = track_b(g, todos, sent)    # 🔵 OFICIAL B (si no hay otro pick en ese partido)
+        if rb:
+            cands.add(f"{pend0.mid}|{rb['pick']}")
+            valid.add((pend0.mid, rb["pick"]))
         for r in results:
             cands.add(f"{r['match'].mid}|{r['pick']}")
             if not r["conds"]:
@@ -1745,7 +1773,7 @@ def _avisos(groups, parsed=None, rapido=False):
                               reason=al.get("reason", f"{al['vs']} ya eliminado"),
                               warn=False, conds=[(px, "")])
                     outs = [outcome(rx, gx, px, f)[0] for f in px.possible_finals()]
-                    if "✅" in outs or "❓" in outs or "🟡" in outs:
+                    if any(o in APOSTABLE for o in outs):
                         al["ts"] = time.time()
                         if px.live and max(px.live) == 2:
                             once(f"F|{mid_pick}|{al['pick']}|{px.mid}|{px.live[0]}-{px.live[1]}",
@@ -1769,7 +1797,7 @@ def _avisos(groups, parsed=None, rapido=False):
     for pk in picks:
         if pk.get("resultado") or status.get(pk["match_id"]) != "notstarted":
             continue
-        if pk.get("tipo") == "OFICIAL B":
+        if pk.get("tipo") == "OFICIAL B" and pk.get("enviado") == "no":
             continue                    # seguimiento aparte: no se anula
         dud = pk["match_id"] not in checked and any(
             pk["match_id"] in {m.mid for m in g.matches} and getattr(g, "dudoso", False)
