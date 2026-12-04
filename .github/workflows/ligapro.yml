@@ -51,11 +51,17 @@ jobs:
           key: ligapro-state-${{ github.run_id }}
           restore-keys: ligapro-state-
 
+      # OJO: en una carpeta propia (.lpdatos). En main ya existe "datos/" (datos de
+      # estudio) y si se clonaba ahi el clon fallaba y se empezaba sin historial.
       - name: Traer datos (rama aparte)
         run: |
           URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
-          git clone -q --depth 1 --branch ligapro-datos "$URL" datos 2>/dev/null || {
-            mkdir -p datos && cd datos && git init -q && git checkout -q -b ligapro-datos && git remote add origin "$URL"; }
+          rm -rf .lpdatos
+          for i in 1 2 3; do
+            git clone -q --depth 1 --branch ligapro-datos "$URL" .lpdatos && break
+            sleep 5
+          done
+          test -f .lpdatos/picks_ligapro.csv || { echo "No se pudo traer el historial de Liga Pro"; exit 1; }
 
       - name: Avisador Liga Pro
         env:
@@ -79,7 +85,7 @@ jobs:
           AVISAR_B: "0"
           AVISAR_POTENCIAL: "1"
           STATE_FILE: state_ligapro.json
-          PICKS_FILE: datos/picks_ligapro.csv
+          PICKS_FILE: .lpdatos/picks_ligapro.csv
           POLL_SECONDS: "60"
           POLL_FAST: "15"
           RUN_SECONDS: "3300"
@@ -95,7 +101,7 @@ jobs:
       - name: Guardar datos en la rama ligapro-datos
         if: always()
         run: |
-          cd datos
+          cd .lpdatos || exit 0
           if [ -f picks_ligapro.csv ] && [ -n "$(git status --porcelain)" ]; then
             git config user.name "tt-avisador"
             git config user.email "tt-avisador@users.noreply.github.com"
@@ -109,4 +115,5 @@ jobs:
           fi
 
  
+
 
