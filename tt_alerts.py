@@ -13,6 +13,7 @@ Secretos / variables:
   TEST_MODE       1 = modo prueba (resumenes cada 15 min). 0 = solo picks
 """
 import csv
+import re
 import json
 import os
 from datetime import datetime
@@ -415,6 +416,51 @@ AYUDA = ("📖 Lo que puedes escribirme:\n"
          "• borrar Apellido Rival → quitar una apuesta puesta a mano")
 
 
+_PICK_RE = re.compile(r"PICK (OFICIAL|B|POTENCIAL|CASI SEGURO)\s*:?\s*(.+?)\s*(?:🟢|🔵|⚪|🟡|\svs\s|\n|$)")
+_VS_RE = re.compile(r"\bvs ([^(·\n]+?)\s*(?:\(|·|\n|$)")
+_HORA_RE = re.compile(r"·\s*(\d{1,2}:\d{2})")
+
+
+def pick_desde_mensaje(m, parsed):
+    """Rehace el registro de un pick a partir del texto del mensaje del bot."""
+    txt = m.get("text") or ""
+    a = _PICK_RE.search(txt)
+    b = _VS_RE.search(txt)
+    if not (a and b):
+        return None
+    tipo = {"OFICIAL": "OFICIAL", "B": "OFICIAL B", "POTENCIAL": "POTENCIAL",
+            "CASI SEGURO": "CASI"}[a.group(1)]
+    if tipo == "OFICIAL" and "Casi seguro" in txt:
+        tipo = "CASI"
+    ap_pick = a.group(2).strip().split()[0].lower()
+    ap_riv = b.group(1).strip().split()[0].lower()
+    hora = (_HORA_RE.search(txt) or [None, ""])[1]
+    cands = []
+    for x in parsed or ():
+        ja, jb = x["a"].split()[0].lower(), x["b"].split()[0].lower()
+        if {ja, jb} == {ap_pick, ap_riv}:
+            cands.append(x)
+    if not cands:
+        return None
+    t_msg = int(m.get("date") or time.time())
+    def hhmm(c):
+        return datetime.fromtimestamp(c["t"], tt_feed.TZ).strftime("%H:%M")
+    x = min(cands, key=lambda c: abs(c["t"] - t_msg) + (0 if not hora or hhmm(c) == hora else 3600))
+    pick = x["a"] if x["a"].split()[0].lower() == ap_pick else x["b"]
+    rival = x["b"] if pick == x["a"] else x["a"]
+    if any(p.get("match_id") == x["id"] and p.get("pick") == pick for p in picks):
+        return next(p for p in picks if p.get("match_id") == x["id"] and p.get("pick") == pick)
+    row = {"fecha": datetime.fromtimestamp(t_msg, tt_feed.TZ).strftime("%Y-%m-%d"),
+           "hora": hhmm(x), "tipo": tipo, "pick": pick, "rival": rival,
+           "h2h_pick": "", "h2h_rival": "", "aviso_puntos": "", "match_id": x["id"],
+           "resultado": "", "marcador": "", "momento": "antes", "calidad": "",
+           "enviado": "si", "cuota": "", "apuesta": "", "msg_id": str(m.get("message_id") or ""),
+           "cuota_aviso": "", "cuota_cierre": ""}
+    picks.append(row)
+    print("Pick rehecho desde el mensaje:", tipo, pick, "vs", rival, x["id"])
+    return row
+
+
 RESPONDE = "✍️ Responde con tu cuota (ej. 1.52) o dinero y cuota (ej. 100 1.52), o 'no'"
 
 
@@ -484,7 +530,13 @@ def read_replies(parsed=(), groups=()):
         rep = (msg.get("reply_to_message") or {}).get("message_id")
         if rep:
             target = next((p for p in picks if str(p.get("msg_id")) == str(rep)), None)
-        if target is None:
+            if target is None:
+                # el pick no esta en la lista (p. ej. se perdio al guardar): se
+                # reconstruye a partir del propio mensaje al que respondes
+                target = pick_desde_mensaje(msg.get("reply_to_message") or {}, parsed)
+                if target:
+                    changed = True
+        elif target is None:
             cand = [p for p in picks if p.get("enviado") != "no" and p.get("msg_id")
                     and not p.get("cuota")]
             target = cand[-1] if cand else None
