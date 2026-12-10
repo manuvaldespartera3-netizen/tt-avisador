@@ -211,3 +211,6 @@ fecha,hora,tipo,pick,rival,h2h_pick,h2h_rival,aviso_puntos,match_id,resultado,ma
 2026-12-10,10:30,POTENCIAL,Hruska Sr V.,Havlicek V.,,,no,b13576139,P,1-3,antes,,si,,,1356,2.10,2.75
 2026-12-10,14:30,OFICIAL,Kasnik S.,Vejvoda V.,,,no,b13575760,G,3-1,vivo,normal,si,1.70,100,1367,1.91,1.91
 2026-12-10,18:30,POTENCIAL,Szotek D.,Velebil L.,,,no,b13576537,G,3-2,antes,,si,,,1376,2.38,2.38
+2026-12-10,22:30,OFICIAL B,Blejchar M.,Osvald P.,,,,b13575763,G,3-0,antes,,no,,,,1.83,1.50
+2026-12-10,22:30,OFICIAL B,Wawrosz P.,Szotek D.,,,,b13576448,G,3-0,vivo,,no,,,,1.80,1.80
+2026-12-10,22:30,OFICIAL,Vondrak M.,Zuzanek J.,,,no,b13580714,G,3-1,vivo,normal,si,1.54,100,1390,1.67,1.67
