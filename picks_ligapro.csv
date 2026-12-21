@@ -265,4 +265,6 @@ fecha,hora,tipo,pick,rival,h2h_pick,h2h_rival,aviso_puntos,match_id,resultado,ma
 2026-12-20,18:30,OFICIAL,Kolenic T.,Trinta M.,,,no,b13623641,G,3-2,antes,normal,si,no,,1873,1.53,1.40
 2026-12-20,22:30,OFICIAL,Svec J.,Hyrsl J.,,,no,b13623373,G,3-2,antes,normal,si,1.54,100,1880,1.67,1.67
 2026-12-21,10:30,OFICIAL,Cermak V.,Vinter T.,,,no,b13629589,G,3-1,antes,normal,si,no,,1895,1.83,1.44
-2026-12-21,14:00,OFICIAL B,Svec J.,Grohsgott J.,,,,b13629586,,,antes,,no,,,,1.83,
+2026-12-21,14:00,OFICIAL B,Svec J.,Grohsgott J.,,,,b13629586,G,3-1,antes,,no,,,,1.83,1.61
+2026-12-21,14:30,POTENCIAL,Madle L.,Hruska Sr V.,,,no,b13629433,,,antes,,si,,,1907,2.00,
+2026-12-21,14:30,OFICIAL,Just F.,Dedek J.,,,no,b13629608,,,vivo,normal,si,1.74,100,1909,1.57,
