@@ -277,3 +277,5 @@ fecha,hora,tipo,pick,rival,h2h_pick,h2h_rival,aviso_puntos,match_id,resultado,ma
 2026-12-22,22:30,OFICIAL B,Krok L.,Darin K.,,,,b13634027,G,3-0,antes,,no,,,,1.80,1.50
 2026-12-22,22:30,POTENCIAL,Cernik Jan,Mares E.,,,no,b13634074,P,0-3,antes,,si,,,1982,1.83,1.83
 2026-12-23,04:00,OFICIAL,Steffan J.,Regner T.,,,no,b13634211,G,3-1,vivo,normal,si,,,1995,1.57,1.57
+2026-12-23,22:30,CASI,Blaha M.,Palmi I.,,,si,b13639201,,,antes,casi,si,,,2033,1.61,
+2026-12-23,22:30,OFICIAL,Kasnik S.,Pacha R.,,,no,b13639012,,,antes,normal,si,,,2035,1.33,
