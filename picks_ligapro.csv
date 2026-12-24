@@ -285,5 +285,5 @@ fecha,hora,tipo,pick,rival,h2h_pick,h2h_rival,aviso_puntos,match_id,resultado,ma
 2026-12-24,14:30,CASI,Zigmund D.,Martinec L.,,,si,b13643103,G,3-1,antes,casi,si,2.50,100,2059,2.25,1.67
 2026-12-24,18:30,CASI,Briza F.,Trinta M.,,,si,b13643175,G,3-2,antes,casi,si,1.60,100,2072,1.67,1.53
 2026-12-24,18:30,POTENCIAL,Kolek D.,Priesol D.,,,si,b13643150,G,3-0,antes,,si,,,2075,2.62,2.25
-2026-12-24,22:30,OFICIAL,Zurek F.,Priesol D.,,,no,b13643003,,,antes,normal,si,,,2084,2.10,
-2026-12-24,22:30,OFICIAL,Hejl Jnr P.,Machander D.,,,si,b13643022,,,antes,normal,si,,,2085,1.91,
+2026-12-24,22:30,OFICIAL,Zurek F.,Priesol D.,,,no,b13643003,G,3-1,antes,normal,si,,,2084,2.10,2.20
+2026-12-24,22:30,OFICIAL,Hejl Jnr P.,Machander D.,,,si,b13643022,G,3-2,antes,normal,si,,,2085,1.91,2.10
