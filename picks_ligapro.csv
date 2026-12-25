@@ -290,5 +290,5 @@ fecha,hora,tipo,pick,rival,h2h_pick,h2h_rival,aviso_puntos,match_id,resultado,ma
 2026-12-25,04:00,OFICIAL B,Vondrak M.,Zuzanek J.,,,,b13643179,G,3-0,vivo,,no,,,,1.67,1.67
 2026-12-25,10:30,OFICIAL,Bayer A.,Hradecky J.,,,no,b13647768,G,3-0,antes,normal,si,no,,2113,1.91,1.73
 2026-12-25,10:30,POTENCIAL,Sochor M.,Kolar M.,,,si,b13647680,P,0-3,antes,,si,,,2115,1.57,1.73
-2026-12-25,18:30,OFICIAL,Nohejl T.,Briza F.,,,no,b13646817,,,antes,normal,si,,,2139,2.00,
-2026-12-25,18:30,OFICIAL,Hruska Sr V.,Bohac M.,,,no,b13647721,,,antes,normal,si,,,2142,1.40,
+2026-12-25,18:30,OFICIAL,Nohejl T.,Briza F.,,,no,b13646817,G,3-0,antes,normal,si,,,2139,2.00,2.00
+2026-12-25,18:30,OFICIAL,Hruska Sr V.,Bohac M.,,,no,b13647721,G,3-1,antes,normal,si,no,,2142,1.40,1.40
